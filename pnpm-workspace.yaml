@@ -1,0 +1,13 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Expo y React Native necesitan ver sus dependencias como en npm.
+nodeLinker: hoisted
+
+onlyBuiltDependencies:
+  - '@swc/core'
+  - esbuild
+ignoredBuiltDependencies:
+  - sharp
+  - unrs-resolver
