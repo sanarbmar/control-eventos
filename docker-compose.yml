@@ -1,0 +1,22 @@
+# Servicios para desarrollo local. Arranca con: pnpm db:arrancar
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-eventos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-eventos_local}
+      POSTGRES_DB: ${POSTGRES_DB:-control_eventos}
+      TZ: America/Bogota
+    ports:
+      - '${POSTGRES_PUERTO:-5432}:5432'
+    volumes:
+      - datos-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  datos-postgres:
